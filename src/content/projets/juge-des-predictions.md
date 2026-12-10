@@ -7,6 +7,19 @@ status: en-ligne
 stack: [n8n, DeepSeek, Binance, Yahoo Finance, Data Tables, Telegram]
 sigil: balance
 order: 13
+theme: verifier
+bref:
+  probleme: "Les prédictions de prix pullulent, et presque personne ne revient les vérifier."
+  reponse: "Il inscrit chaque prédiction au greffe avec le prix du jour, puis rend son verdict à l'échéance."
+  resultat: "Une citation inventée est écartée ; les auteurs sont classés par un plancher qui résiste à la chance."
+flux:
+  - { etape: "Texte reçu", qui: humain }
+  - { etape: "Extraction", qui: ia }
+  - { etape: "Citation, prix, date vérifiés", qui: code }
+  - { etape: "✅ avant inscription", qui: humain }
+  - { etape: "Audience chaque matin", qui: code }
+  - { etape: "Palmarès du dimanche", qui: sortie }
+voirAussi: [juge-du-loto, souffle-du-jour, almanach-verifie]
 ---
 Internet est plein de prédictions : « le Bitcoin à 150 000 $ d'ici la fin de l'année », « cette action va s'effondrer ». Presque personne ne revient les vérifier. Le Juge le fait.
 

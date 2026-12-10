@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, Données de marché, Telegram]
 sigil: aube
 order: 4
+theme: marches
+bref:
+  probleme: "Les informations de marché sont éparpillées entre plusieurs outils."
+  reponse: "Un seul message chaque matin, lisible en une minute, qui se termine par le bilan du bot lui-même."
+  resultat: "Avant même de lire le marché, on sait à quel point croire ce qu'on va lire."
+flux:
+  - { etape: "Crypto, indices, actions", qui: source }
+  - { etape: "Ampleur, rang sur 52 semaines", qui: code }
+  - { etape: "Bilan du bot recalculé", qui: code }
+  - { etape: "« À retenir »", qui: ia }
+  - { etape: "Rapport du matin", qui: sortie }
+voirAussi: [crypto-agents, actions-workflow, conseil-du-dimanche]
 ---
 Les autres outils réagissent à un événement : un décrochage, un mouvement anormal. Celui-ci parle tous les matins, qu'il se passe quelque chose ou non, et tient en une minute de lecture.
 

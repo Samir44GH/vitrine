@@ -7,6 +7,18 @@ status: en-cours
 stack: [n8n, Telegram, DeepSeek, Data Tables]
 sigil: refuge
 order: 8
+theme: quotidien
+bref:
+  probleme: "Dans un refuge, certains animaux attendent des mois sans que personne ne parle d'eux."
+  reponse: "Chaque dimanche, le portrait de celui qui attend depuis le plus longtemps — choisi par le code."
+  resultat: "L'IA ne reçoit que quatre informations : elle écrit, mais ne choisit rien et n'invente rien."
+flux:
+  - { etape: "Fiches tenues à la main", qui: humain }
+  - { etape: "Durées d'attente, choix", qui: code }
+  - { etape: "Portrait", qui: ia }
+  - { etape: "Contrôle des chiffres", qui: code }
+  - { etape: "Message du dimanche", qui: sortie }
+voirAussi: [paperasse, journal-energie, souffle-du-jour]
 ---
 Dans un refuge, certains animaux attendent des mois sans que personne ne parle d'eux. Ce workflow leur donne un rendez-vous hebdomadaire.
 

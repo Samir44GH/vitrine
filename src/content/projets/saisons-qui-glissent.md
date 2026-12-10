@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, Copernicus ERA5, DeepSeek, Telegram]
 sigil: saisons
 order: 19
+theme: verifier
+bref:
+  probleme: "« Il n'y a plus de saisons » : une impression, rarement une mesure."
+  reponse: "Chaque mois, cinq marqueurs des saisons mesurés sur 85 ans, avec leur tendance par décennie."
+  resultat: "Un glissement n'est annoncé que s'il est net ; sinon, le marqueur est dit stable."
+flux:
+  - { etape: "Historique de l'Almanach", qui: source }
+  - { etape: "Régression par marqueur", qui: code }
+  - { etape: "Net ou stable ?", qui: code }
+  - { etape: "Commentaire", qui: ia }
+  - { etape: "Message du 1er du mois", qui: sortie }
+voirAussi: [almanach-verifie, juge-du-loto, souffle-du-jour]
 ---
 « Il n'y a plus de saisons. » La phrase revient chaque année. Ce workflow la remplace par une mesure.
 

@@ -8,6 +8,18 @@ stack: [n8n, Données de marché, DeepSeek, Telegram]
 sigil: trame
 featured: true
 order: 3
+theme: marches
+bref:
+  probleme: "Repérer les mouvements anormaux d'une liste d'actions sans prendre une analyse fragile pour une certitude."
+  reponse: "Une grille d'analyse fixe, un niveau de preuve à côté de chaque verdict, et une rubrique « à vérifier à la main »."
+  resultat: "Chaque alerte est signée et retrouvable ; les données manquantes sont nommées au lieu d'être inventées."
+flux:
+  - { etape: "Cours, fondamentaux, macro", qui: source }
+  - { etape: "Mouvements et note de 0 à 10", qui: code }
+  - { etape: "Analyse en huit rubriques", qui: ia }
+  - { etape: "Niveau de preuve, piste d'audit", qui: code }
+  - { etape: "Alerte Telegram", qui: sortie }
+voirAussi: [crypto-agents, rapport-du-matin, veille-pro]
 ---
 Le pendant du bot crypto, pour les actions cotées. Même principe, **même usage strictement personnel** : il surveille une liste de titres, repère les mouvements anormaux, et envoie une fiche d'analyse sur Telegram. Il ne passe aucun ordre et n'est proposé à personne.
 

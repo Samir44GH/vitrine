@@ -7,6 +7,19 @@ status: en-ligne
 stack: [n8n, MCP, DeepSeek, GitHub, OAuth]
 sigil: passerelle
 order: 20
+theme: systeme
+bref:
+  probleme: "Relire des millions de caractères dans une conversation coûte cher et la noie."
+  reponse: "Un serveur MCP construit dans n8n : une IA confie les grosses lectures à une autre, moins chère."
+  resultat: "Un rapport de 12 000 caractères au plus, avec ses références, pour une douzaine de centimes."
+flux:
+  - { etape: "Consigne de Claude", qui: source }
+  - { etape: "Lecture et découpage", qui: code }
+  - { etape: "Masque", qui: code }
+  - { etape: "Lecture en parallèle", qui: ia }
+  - { etape: "Synthèse", qui: ia }
+  - { etape: "Rapport avec références", qui: sortie }
+voirAussi: [masquer, carte-qui-s-ecrit-seule, assistant-samir]
 ---
 Quand je travaille avec Claude sur mon système, certaines questions demandent de tout relire : « quels workflows appellent tel service, et depuis quel nœud ? ». Relire des millions de caractères dans une conversation coûte cher et la noie.
 

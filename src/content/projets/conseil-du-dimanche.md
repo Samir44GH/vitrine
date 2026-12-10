@@ -7,6 +7,17 @@ status: en-ligne
 stack: [n8n, DeepSeek, Data Tables]
 sigil: faisceau
 order: 12
+theme: systeme
+bref:
+  probleme: "Une dizaine de workflows ont chacun leurs compteurs : personne ne voit plus l'ensemble."
+  reponse: "Un message par semaine qui rassemble leurs chiffres et propose au plus trois décisions."
+  resultat: "Lecture seule de bout en bout ; sous trente signaux mesurés, il lui est interdit de conclure."
+flux:
+  - { etape: "Compteurs des workflows", qui: source }
+  - { etape: "En-tête chiffré", qui: code }
+  - { etape: "Trois décisions au plus", qui: ia }
+  - { etape: "Message du dimanche", qui: sortie }
+voirAussi: [entraineur, controleur-et-medecin, rapport-du-matin]
 ---
 Une dizaine de workflows tournent en parallèle, chacun avec ses propres compteurs. Au bout de quelques semaines, personne ne sait plus où en est l'ensemble : il faudrait ouvrir cinq tableaux pour s'en faire une idée.
 

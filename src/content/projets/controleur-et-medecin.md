@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, API n8n, GitHub, DeepSeek, Data Tables]
 sigil: pouls
 order: 16
+theme: systeme
+bref:
+  probleme: "Au-delà de quelques dizaines de workflows, les réglages oubliés ne plantent pas : ils attendent."
+  reponse: "Chaque nuit, un contrôleur sans IA vérifie les règles ; chaque samedi, un médecin interprète."
+  resultat: "35 écarts au premier passage, dont un filet de secours qui n'aurait jamais rien rattrapé."
+flux:
+  - { etape: "API n8n en lecture seule", qui: source }
+  - { etape: "Règles de santé, chaque nuit", qui: code }
+  - { etape: "Table des écarts", qui: code }
+  - { etape: "Avis du samedi", qui: ia }
+  - { etape: "Bilan", qui: sortie }
+voirAussi: [carte-qui-s-ecrit-seule, filet-de-securite, veille-technique]
 ---
 Au-delà de quelques dizaines de workflows, on ne voit plus tout. Un réglage oublié, un outil jamais publié, un nœud qui disparaîtra à la prochaine version de n8n : rien de tout cela ne plante. Ça attend.
 

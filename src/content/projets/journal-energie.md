@@ -7,6 +7,18 @@ status: en-cours
 stack: [n8n, DeepSeek, Synthèse vocale]
 sigil: losange
 order: 10
+theme: quotidien
+bref:
+  probleme: "Tenir un journal du soir sans laisser un modèle de langage interpréter ce qu'on ressent."
+  reponse: "Quatre questions, un bilan calculé par le code, puis une méditation lue à voix haute."
+  resultat: "Les notes qui évoquent la santé ou la détresse ne partent jamais vers l'IA."
+flux:
+  - { etape: "Formulaire du soir", qui: humain }
+  - { etape: "Moyennes, série, séance", qui: code }
+  - { etape: "Filtre santé", qui: code }
+  - { etape: "Texte de la méditation", qui: ia }
+  - { etape: "Bilan et audio", qui: sortie }
+voirAussi: [oublies-du-refuge, masquer, quelle-luciole]
 ---
 Chaque soir, un bouton arrive sur Telegram et ouvre un formulaire de quatre questions : l'énergie ressentie de 1 à 10, l'humeur en un mot, la pratique du jour, et une ligne libre. En retour, un bilan chiffré, puis une méditation de trois à cinq minutes lue à voix haute.
 

@@ -40,6 +40,16 @@ export const site = {
         projet: 'paperasse',
         nom: 'Paperasse',
       },
+      {
+        texte: "Six méthodes jouent au Loto avant chaque tirage, et le hasard sert de témoin. Sur plus de 2 800 tirages rejoués, aucune ne le bat.",
+        projet: 'juge-du-loto',
+        nom: 'Le Juge du Loto',
+      },
+      {
+        texte: "Un agent qui veut agir doit d'abord demander. Il ne peut jamais se remettre en marche lui-même, et un mot suffit à tout couper.",
+        projet: 'coupe-circuit',
+        nom: 'Le Coupe-circuit',
+      },
     ],
   },
 
@@ -50,13 +60,33 @@ export const site = {
       "Mon terrain aujourd'hui, ce sont les workflows automatisés reliés à des modèles d'IA — et surtout les garde-fous qui empêchent une machine bavarde de raconter n'importe quoi.",
       "Tous ces workflows tournent chez moi, pour moi. Aucun n'est un service, aucun n'est proposé à qui que ce soit : ce sont des outils personnels, montrés ici pour ce qu'ils sont.",
     ],
+    // « {projets} » est remplacé par le nombre de fiches, compté à la construction.
     facts: [
-      { value: 'n8n', label: "Outil d'automatisation principal" },
-      { value: 'IA', label: 'Agents et modèles intégrés aux workflows' },
-      { value: 'Web', label: 'HTML, CSS, JavaScript depuis 2019' },
+      { value: '{projets}', label: 'Projets présentés sur ce site' },
+      { value: '≈ 70', label: 'Workflows n8n en service, sur un serveur personnel' },
+      { value: '2 500+', label: 'Tests automatiques passés avant les mises en service' },
+      { value: '2019', label: 'Premières pages en HTML, CSS et JavaScript' },
     ],
   },
 };
+
+// Les familles de la page d'accueil, dans leur ordre d'affichage.
+export const themes = {
+  'garde-fous': { nom: 'Garde-fous', intro: "Ce qui empêche une machine d'agir, d'écrire ou de se corriger sans contrôle." },
+  verifier: { nom: 'Vérifier le monde', intro: "Des croyances, des dictons et des prédictions passés au crible des données." },
+  systeme: { nom: "Le système qui s'observe", intro: "Des workflows qui surveillent, documentent et expliquent les autres." },
+  marches: { nom: 'Marchés', intro: "Des outils personnels d'analyse, qui disent ce qui leur manque. Aucun ne passe d'ordre." },
+  quotidien: { nom: 'Au quotidien', intro: "Papiers, veille, refuge, journal : des corvées et des rendez-vous confiés à des machines." },
+  creation: { nom: 'Création', intro: "Des portes d'entrée vers un roman en cours d'écriture." },
+} as const;
+
+export const qui = {
+  source: 'Source',
+  code: 'Code',
+  ia: 'IA',
+  humain: 'Humain',
+  sortie: 'Résultat',
+} as const;
 
 export const categories = {
   automatisation: 'Automatisation',

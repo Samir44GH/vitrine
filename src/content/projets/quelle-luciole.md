@@ -9,6 +9,17 @@ sigil: lueur
 order: 9
 links:
   - { label: Essayer la page, url: "https://claude.ai/artifact/SbAcEr5B6xDRm8p1CcXzaN" }
+theme: creation
+bref:
+  probleme: "Faire entrer quelqu'un dans l'univers d'un roman encore en cours d'écriture."
+  reponse: "Une page qui transforme une date de naissance en personnage, en affichant son calcul."
+  resultat: "1 134 contrôles automatiques, et la date ne quitte jamais le navigateur."
+flux:
+  - { etape: "Date de naissance", qui: humain }
+  - { etape: "Signe et chemin de vie", qui: code }
+  - { etape: "Calcul affiché en clair", qui: code }
+  - { etape: "Carte de la Luciole", qui: sortie }
+voirAussi: [journal-energie, juge-du-loto, almanach-verifie]
 ---
 J'écris un roman. Plutôt que d'en parler, j'ai construit une porte d'entrée : une page qui transforme une date de naissance en personnage de son univers.
 

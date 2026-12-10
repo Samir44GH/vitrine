@@ -1,0 +1,13 @@
+---
+// L'encadré « En bref » : le problème, la réponse, le résultat.
+interface Props { probleme: string; reponse: string; resultat: string }
+const b = Astro.props;
+---
+<aside class="bref" aria-label="En bref">
+  <p class="bref-titre">En bref</p>
+  <dl>
+    <div><dt>Le problème</dt><dd>{b.probleme}</dd></div>
+    <div><dt>Ce qu'il fait</dt><dd>{b.reponse}</dd></div>
+    <div><dt>Le résultat</dt><dd>{b.resultat}</dd></div>
+  </dl>
+</aside>

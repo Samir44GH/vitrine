@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, Open-Meteo, Copernicus ERA5, DeepSeek, Telegram]
 sigil: epi
 order: 18
+theme: verifier
+bref:
+  probleme: "Tout le monde connaît les dictons météo ; presque personne ne les a vérifiés."
+  reponse: "Chaque matin, un dicton et son verdict, calculé sur plus de quatre-vingts ans de données."
+  resultat: "L'IA explique sans écrire un seul chiffre ; tout chiffre ajouté est signalé."
+flux:
+  - { etape: "85 ans de météo", qui: source }
+  - { etape: "Verdict du dicton", qui: code }
+  - { etape: "Explication sans chiffre", qui: ia }
+  - { etape: "Contrôle des chiffres", qui: code }
+  - { etape: "Almanach du matin", qui: sortie }
+voirAussi: [saisons-qui-glissent, juge-du-loto, juge-des-predictions]
 ---
 « Quand il pleut à la Saint-Médard, il pleut quarante jours plus tard. » Tout le monde connaît ces dictons. Presque personne ne les a vérifiés. Cet almanach le fait, chaque matin, sur une ville de la côte atlantique.
 

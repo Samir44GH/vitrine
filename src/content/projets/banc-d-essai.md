@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, DeepSeek, Binance, Data Tables, Statistiques]
 sigil: banc
 order: 23
+theme: garde-fous
+bref:
+  probleme: "Changer le prompt d'un agent sans mesurer, c'est ne jamais savoir si c'est mieux."
+  reponse: "Les mêmes cas, rejoués avec l'ancienne et la nouvelle version, sur des données figées."
+  resultat: "Sous 30 cas, il refuse de conclure ; sa première passe a révélé une échelle de confiance inutile."
+flux:
+  - { etape: "Instantanés figés", qui: source }
+  - { etape: "Versions A et B", qui: ia }
+  - { etape: "Enquête rejouée", qui: code }
+  - { etape: "Mesures, sans IA juge", qui: code }
+  - { etape: "Résultat, ou refus de conclure", qui: sortie }
+voirAussi: [entraineur, crypto-agents, juge-du-loto]
 ---
 Modifier le prompt d'un agent IA, c'est modifier son comportement. Sans mesure, on ne sait jamais si la nouvelle version est meilleure, ou seulement différente. Ce banc d'essai compare deux versions — A, celle en service, et B, la candidate — sur les mêmes cas.
 

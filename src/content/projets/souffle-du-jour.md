@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, IA générative, Telegram]
 sigil: vague
 order: 7
+theme: quotidien
+bref:
+  probleme: "Une veille d'actualité peut commenter n'importe quoi sans jamais être prise en défaut."
+  reponse: "Chaque soir : ce qui arrive, ce qui compte, ce qu'on peut laisser filer — et une prédiction datée."
+  resultat: "Le pari du soir est tranché par le code quelques jours plus tard, selon un critère écrit d'avance."
+flux:
+  - { etape: "Seize sources tech", qui: source }
+  - { etape: "Tri, mémoire de sept soirs", qui: code }
+  - { etape: "Trois souffles et un pari", qui: ia }
+  - { etape: "Critère du pari compté", qui: code }
+  - { etape: "Message de 21 h", qui: sortie }
+voirAussi: [juge-des-predictions, veille-pro, veille-technique]
 ---
 Une veille d'actualité qui ne cherche pas à tout dire. Chaque soir à 21 h, le workflow lit la presse technique, trie, et compose un message en trois temps : ce qui arrive, ce qu'il faut retenir, et ce qu'on peut laisser filer.
 

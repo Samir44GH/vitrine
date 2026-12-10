@@ -8,6 +8,18 @@ stack: [n8n, Telegram, DeepSeek, Data Tables, Open-Meteo]
 sigil: chevrons
 featured: true
 order: 6
+theme: quotidien
+bref:
+  probleme: "Courriers, échéances, abonnements, tickets : les papiers s'empilent."
+  reponse: "Un seul bot Telegram pour six corvées, de la facture au briefing du matin, et une archive consultable."
+  resultat: "L'IA doit citer le passage où elle a lu chaque date ; un prix est lu sur la page, jamais deviné."
+flux:
+  - { etape: "Photo, PDF ou phrase", qui: humain }
+  - { etape: "Lecture du document", qui: ia }
+  - { etape: "Dates et montants retrouvés", qui: code }
+  - { etape: "Rappels, totaux, prix", qui: code }
+  - { etape: "Telegram et archive", qui: sortie }
+voirAussi: [masquer, oublies-du-refuge, coupe-circuit]
 ---
 Les courriers s'empilent, les échéances passent, les abonnements se multiplient. Paperasse est un bot à qui on envoie une photo, un PDF ou une phrase, et qui s'occupe du reste.
 

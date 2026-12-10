@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, Telegram, healthchecks.io, GitHub, Data Tables]
 sigil: filet
 order: 22
+theme: garde-fous
+bref:
+  probleme: "Quand un système automatique tombe en panne, il ne le dit pas : le silence ressemble au calme."
+  reponse: "Trois étages d'alerte, du message Telegram à l'e-mail envoyé par un service extérieur."
+  resultat: "Quatorze pannes provoquées exprès pour vérifier que chacune est bien signalée."
+flux:
+  - { etape: "Une panne", qui: source }
+  - { etape: "Gestionnaire d'erreurs commun", qui: code }
+  - { etape: "Alerte Telegram", qui: sortie }
+  - { etape: "Telegram muet : e-mail", qui: sortie }
+  - { etape: "Serveur muet : battement absent", qui: sortie }
+voirAussi: [controleur-et-medecin, coupe-circuit, masquer]
 ---
 Un système automatique a un défaut naturel : quand il tombe en panne, il ne le dit pas. Le workflow s'arrête, et le silence ressemble à un jour sans nouvelles. Ce filet sert à ce qu'aucune panne ne passe pour du calme.
 

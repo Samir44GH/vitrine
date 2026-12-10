@@ -7,6 +7,17 @@ status: en-ligne
 stack: [n8n, JavaScript]
 sigil: masque
 order: 24
+theme: garde-fous
+bref:
+  probleme: "Ce qu'on envoie à une IA peut contenir une clé, un jeton, une adresse privée."
+  reponse: "Un filtre commun qui reconnaît les secrets à leur forme et se teste lui-même à chaque appel."
+  resultat: "Au moindre échec de son test, il ne laisse rien passer."
+flux:
+  - { etape: "Texte destiné à une IA", qui: source }
+  - { etape: "Jeu d'essai de 27 cas", qui: code }
+  - { etape: "Masquage par la forme", qui: code }
+  - { etape: "Texte masqué, ou rien", qui: sortie }
+voirAussi: [coupe-circuit, sous-traitant, filet-de-securite]
 ---
 Plusieurs de mes workflows envoient du texte à une IA : un workflow à analyser, un message d'erreur à diagnostiquer, une sauvegarde à résumer. Ce texte peut contenir une clé d'API, un jeton, une adresse privée. Il ne doit jamais sortir tel quel.
 

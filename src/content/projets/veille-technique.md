@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, DeepSeek, API n8n, Data Tables, Telegram]
 sigil: sonde
 order: 21
+theme: systeme
+bref:
+  probleme: "Quand un fournisseur change son API, rien ne prévient : le workflow continue, et se trompe."
+  reponse: "Une veille sur les notes de version des fournisseurs, la santé du système et un bilan hebdomadaire."
+  resultat: "Elle cherche ce qui casse, pas ce qui brille."
+flux:
+  - { etape: "Notes de version", qui: source }
+  - { etape: "Santé, chaque heure", qui: code }
+  - { etape: "Ce qui risque de casser", qui: ia }
+  - { etape: "Mémoire de ce qui a été vu", qui: code }
+  - { etape: "Alerte et bilan du dimanche", qui: sortie }
+voirAussi: [controleur-et-medecin, filet-de-securite, veille-pro]
 ---
 Un système d'automatisations dépend de services qu'il ne contrôle pas : des API de marché, de météo, de messagerie, de modèles d'IA. Le jour où l'un d'eux change un format ou retire une fonction, rien ne prévient. Le workflow continue, et donne des résultats faux.
 

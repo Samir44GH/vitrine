@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib';
+// L'index est construit après le site par Pagefind (voir le script build).
+// Il ne couvre que le corps des fiches (attribut data-pagefind-body).
+const bundle = url('pagefind/');
+---
+<Base title="Recherche" description="Rechercher dans les fiches des projets.">
+  <div class="wrap recherche">
+    <a class="back" href={url('#projets')}>← Tous les projets</a>
+    <h1>Recherche</h1>
+    <p class="lead">Un mot, un outil, une idée : « hasard », « Telegram », « contrôle des chiffres »…</p>
+    <div id="recherche" data-bundle={bundle}></div>
+    <noscript><p>La recherche a besoin de JavaScript. Tous les projets restent accessibles depuis <a href={url('#projets')}>la page d'accueil</a>.</p></noscript>
+  </div>
+  <link rel="stylesheet" href={`${bundle}pagefind-ui.css`} />
+  <script is:inline define:vars={{ bundle }}>
+    const s = document.createElement('script');
+    s.src = bundle + 'pagefind-ui.js';
+    s.onload = () => {
+      // eslint-disable-next-line no-undef
+      new PagefindUI({
+        element: '#recherche', bundlePath: bundle, showImages: false, showSubResults: true,
+        resetStyles: false, autofocus: true,
+      });
+    };
+    s.onerror = () => {
+      document.getElementById('recherche').textContent = "L'index de recherche n'est pas disponible sur cette version du site.";
+    };
+    document.head.appendChild(s);
+  </script>
+</Base>

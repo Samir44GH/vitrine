@@ -8,6 +8,19 @@ stack: [n8n, Binance, DefiLlama, DeepSeek, Claude, Telegram]
 sigil: cercles
 featured: true
 order: 2
+theme: marches
+bref:
+  probleme: "Suivre le marché des cryptomonnaies sans y passer ses journées — ni croire un modèle qui invente des chiffres."
+  reponse: "Le code détecte les mouvements, des agents IA les analysent, un contrôle compare chaque chiffre cité aux données réelles."
+  resultat: "Aucune recommandation d'achat : des abstentions, des mises en garde et un seuil d'invalidation par analyse."
+flux:
+  - { etape: "Binance, DefiLlama, financements", qui: source }
+  - { etape: "Détection des mouvements", qui: code }
+  - { etape: "Filtre : vaut-il un appel ?", qui: code }
+  - { etape: "Agents d'analyse", qui: ia }
+  - { etape: "Contrôle des chiffres", qui: code }
+  - { etape: "Alerte Telegram", qui: sortie }
+voirAussi: [entraineur, banc-d-essai, rapport-du-matin]
 ---
 Un outil que j'ai construit **pour mon usage personnel**, pour suivre le marché des cryptomonnaies sans y passer mes journées. Ce n'est pas un service, il n'est proposé à personne, et il ne passe aucun ordre : il lit des données, les confronte, et m'envoie une synthèse sur Telegram.
 

@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // Adresse de publication. Pour un dépôt nommé « vitrine » :
 //   https://samir44gh.github.io/vitrine/
@@ -12,4 +13,6 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
+  // Plan du site pour les moteurs de recherche (sans la page de recherche ni la 404).
+  integrations: [sitemap({ filter: (page) => !/\/(recherche|404)\/?$/.test(page) })],
 });

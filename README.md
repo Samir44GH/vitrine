@@ -16,9 +16,18 @@ year: 2026
 category: automatisation   # automatisation | web | conception
 status: en-ligne           # en-ligne | en-cours | archive
 stack: [n8n, Telegram]
-sigil: cercles             # signe gravé : barres, cercles, rayons, vague,
-                           #               trame, chevrons, losange, grille
-order: 10                  # plus petit = placé plus haut
+sigil: cercles             # signe gravé : voir la liste dans src/components/Sigil.astro
+order: 10                  # plus petit = placé plus haut dans sa famille
+theme: verifier            # famille : garde-fous | verifier | systeme | marches | quotidien | creation
+bref:                      # l'encadré « En bref », en tête de fiche (facultatif)
+  probleme: "Le problème, en une phrase."
+  reponse: "Ce que fait le projet."
+  resultat: "Le résultat, avec un chiffre si possible."
+flux:                      # le schéma du parcours (facultatif)
+  - { etape: "Archives officielles", qui: source }   # qui : source | code | ia | humain | sortie
+  - { etape: "Jugement", qui: code }
+  - { etape: "Palmarès", qui: sortie }
+voirAussi: [juge-du-loto, almanach-verifie]          # fiches voisines (nom du fichier)
 links:
   - { label: Voir le site, url: "https://exemple.fr" }
 ---
@@ -30,6 +39,8 @@ Ici, le texte de la fiche en Markdown : titres `##`, listes, citations.
 > Mets toujours le titre et le résumé **entre guillemets** : un deux-points sans guillemets fait échouer la compilation.
 
 Un en-tête incorrect (catégorie inconnue, année manquante…) est signalé à la compilation avec le nom du fichier fautif.
+
+Les familles (titre et phrase d'introduction) se règlent dans `src/site.ts`, objet `themes`. La recherche (Pagefind) et le plan du site (`sitemap-index.xml`) se refont seuls à chaque compilation : la recherche n'indexe que le corps des fiches.
 
 ## Modifier les textes généraux
 

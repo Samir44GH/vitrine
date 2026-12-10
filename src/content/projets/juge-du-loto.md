@@ -1,12 +1,24 @@
 ---
 title: "Le Juge du Loto"
-summary: "Sept pronostiqueurs, dont une IA et les astres, inscrivent leur grille avant chaque tirage. Le code les juge, et le hasard sert de témoin."
+summary: "Six pronostiqueurs, dont une IA et les astres, inscrivent leur grille avant chaque tirage. Le code les juge, et le hasard sert de témoin."
 year: 2026
 category: automatisation
 status: en-ligne
 stack: [n8n, Archives FDJ, DeepSeek, Data Tables, Statistiques]
 sigil: boules
 order: 14
+theme: verifier
+bref:
+  probleme: "Chacun a sa méthode pour le Loto ; aucune n'est jamais mesurée."
+  reponse: "Six méthodes, dont une IA et les astres, jouent avant chaque tirage ; le hasard sert de témoin."
+  resultat: "Sur plus de 2 800 tirages rejoués, aucune méthode ne bat le hasard."
+flux:
+  - { etape: "Archives officielles", qui: source }
+  - { etape: "Grilles inscrites avant le tirage", qui: code }
+  - { etape: "Grille de l'IA", qui: ia }
+  - { etape: "Jugement après le tirage", qui: code }
+  - { etape: "Palmarès face au hasard", qui: sortie }
+voirAussi: [juge-des-predictions, almanach-verifie, banc-d-essai]
 ---
 « Le 43 sort plus souvent. » « Il faut jouer les numéros en retard. » Chacun a sa méthode. Ce projet les met toutes à l'épreuve, sur les vrais tirages du Loto et de l'EuroMillions.
 

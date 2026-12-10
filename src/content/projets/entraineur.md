@@ -7,6 +7,19 @@ status: en-ligne
 stack: [n8n, DeepSeek, API n8n]
 sigil: boucle
 order: 11
+theme: garde-fous
+bref:
+  probleme: "Un bot d'analyse se trompe parfois — mais est-ce toujours pour la même raison ?"
+  reponse: "Chaque dimanche, il relit les rapports faux, cherche l'erreur qui revient et propose une seule correction."
+  resultat: "Rien n'est modifié sans un ✅, et la proposition passe d'abord par le banc d'essai."
+flux:
+  - { etape: "Journal et prix", qui: source }
+  - { etape: "Verdicts recalculés", qui: code }
+  - { etape: "Cause et proposition", qui: ia }
+  - { etape: "Huit refus écrits", qui: code }
+  - { etape: "✅ ou ❌", qui: humain }
+  - { etape: "Banc d'essai", qui: sortie }
+voirAussi: [banc-d-essai, crypto-agents, conseil-du-dimanche]
 ---
 Le bot d'analyse crypto produit des rapports. Certains se révèlent faux. La question naturelle est : *pourquoi*, et surtout, *est-ce toujours la même raison* ?
 

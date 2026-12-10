@@ -8,6 +8,18 @@ stack: [n8n, Telegram, DeepSeek, Agent IA]
 sigil: barres
 featured: true
 order: 1
+theme: systeme
+bref:
+  probleme: "Avec des dizaines de workflows, on ne sait plus lequel a planté, ni ce qu'on avait prévu de corriger."
+  reponse: "Un assistant Telegram qui lit le système avec des outils en lecture seule, et sépare les faits de son analyse."
+  resultat: "Quinze pannes réelles passées en examen avant sa mise en service ; il refuse de répondre à ce qu'il ne peut pas vérifier."
+flux:
+  - { etape: "Question sur Telegram", qui: humain }
+  - { etape: "L'agent choisit un outil", qui: ia }
+  - { etape: "Pannes, registre, workflows", qui: code }
+  - { etape: "Masque", qui: code }
+  - { etape: "Faits, puis analyse", qui: sortie }
+voirAussi: [controleur-et-medecin, coupe-circuit, masquer]
 ---
 Quand on fait tourner une vingtaine de workflows, on ne sait plus lequel a planté, ni ce qu'on avait prévu de corriger. Cet assistant répond à ces questions sur Telegram.
 

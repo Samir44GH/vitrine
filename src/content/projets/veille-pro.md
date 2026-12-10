@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, Telegram, DeepSeek, PDF]
 sigil: rayons
 order: 5
+theme: quotidien
+bref:
+  probleme: "Une liste de titres n'est pas une veille : elle laisse au lecteur tout le travail."
+  reponse: "Chaque signal en trois lignes : le fait sourcé, ce qu'il change, l'action qu'il appelle."
+  resultat: "Ce qui a été analysé est séparé de ce qui a seulement été trouvé, et les réserves du contrôle sont affichées."
+flux:
+  - { etape: "Sources publiques", qui: source }
+  - { etape: "Tri et dédoublonnage", qui: code }
+  - { etape: "Fait · Et alors ? · Action", qui: ia }
+  - { etape: "Contrôle des chiffres", qui: code }
+  - { etape: "Note Telegram et PDF", qui: sortie }
+voirAussi: [souffle-du-jour, veille-technique, actions-workflow]
 ---
 Un modèle de workflow conçu pour être décliné : on règle les sujets à surveiller et les sources à lire, le reste tourne seul. Il sert aujourd'hui à ma propre veille sur l'IA et les automatisations, et peut se configurer pour une veille concurrentielle, réglementaire ou sectorielle.
 

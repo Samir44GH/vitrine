@@ -7,6 +7,18 @@ status: en-ligne
 stack: [n8n, Telegram, Data Tables]
 sigil: interrupteur
 order: 15
+theme: garde-fous
+bref:
+  probleme: "Un agent IA qui écrit ou envoie peut faire des dégâts — surtout s'il boucle."
+  reponse: "Un service commun que tout outil consulte avant d'agir : quotas, anti-boucle, disjoncteur, bouton d'urgence."
+  resultat: "Un agent ne peut jamais se remettre en marche lui-même ; un mot suffit à tout couper."
+flux:
+  - { etape: "Demande d'un agent", qui: source }
+  - { etape: "Masque", qui: code }
+  - { etape: "Sept contrôles", qui: code }
+  - { etape: "✅ ou ❌ si nécessaire", qui: humain }
+  - { etape: "Autorisé ou bloqué, et journal", qui: sortie }
+voirAussi: [masquer, filet-de-securite, assistant-samir]
 ---
 Un agent IA qui lit ne fait de mal à personne. Un agent qui **écrit**, envoie ou supprime, si. Ma règle était simple : un agent qui agit doit demander la permission, et c'est l'outil qui demande, pas l'agent. Le Coupe-circuit fait de cette règle un service commun.
 

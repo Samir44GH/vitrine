@@ -7,6 +7,17 @@ status: en-ligne
 stack: [n8n, API n8n, GitHub]
 sigil: carte
 order: 17
+theme: systeme
+bref:
+  probleme: "Une documentation écrite à la main est fausse dès le lendemain."
+  reponse: "Chaque nuit, l'inventaire complet du système se réécrit tout seul, une fiche par workflow."
+  resultat: "Aucune IA, aucune valeur de paramètre recopiée, et aucun commit quand rien n'a bougé."
+flux:
+  - { etape: "API n8n en lecture seule", qui: source }
+  - { etape: "Agenda, bots, tables, liens", qui: code }
+  - { etape: "Rien de changé ? Silence", qui: code }
+  - { etape: "Commit GitHub", qui: sortie }
+voirAussi: [controleur-et-medecin, sous-traitant, assistant-samir]
 ---
 Une documentation écrite à la main a un défaut : elle est fausse dès le lendemain. Celle de mon système mélangeait deux choses qui ne vieillissent pas au même rythme.
 
