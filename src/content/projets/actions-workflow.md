@@ -59,3 +59,11 @@ Voici, sans retouche, une alerte reçue le 26 novembre 2026.
 Sur cette alerte, l'outil énumère **quatre données manquantes** et termine malgré tout par un verdict prudent. C'est exactement le comportement recherché : il n'invente pas les fondamentaux absents, il ne tait pas leur absence, et il ne laisse pas un silence passer pour une approbation.
 
 Cette alerte est un instantané daté : le cours qu'elle cite était celui du 26 novembre 2026. Elle est ici pour montrer la forme du raisonnement, pas son contenu.
+
+## Les alertes de l'après-midi
+
+Un second workflow veille pendant les heures d'ouverture de la bourse américaine. Toutes les trente minutes, il calcule pour chaque action suivie une **note de 0 à 10**, sans aucune IA : seulement des règles écrites dans le code, qu'on peut relire et vérifier.
+
+Il ne prévient qu'à partir de **8 sur 10**. En dessous, il se tait — une alerte toutes les demi-heures finirait par ne plus être lue.
+
+Et il prévient aussi quand **la source de cotations ne renvoie rien**, une fois par jour. Sans ce message, une journée sans alerte voudrait dire deux choses opposées : un marché calme, ou un outil aveugle.

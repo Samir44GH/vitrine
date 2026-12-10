@@ -76,8 +76,16 @@ Les exécutions réussies ne sont pas enregistrées dans n8n : elles contiendrai
 
 Ce n'est pas un détail de confort : un outil qui lit tous tes papiers devient, par construction, l'endroit le plus sensible de l'installation.
 
+## Le Classeur : l'archive qui manquait
+
+Paperasse **comprend** les papiers — résumé, montant, échéance — mais ne les archive pas vraiment : l'original reste dans la conversation, et la recherche ne porte que sur ce que l'IA en a retenu.
+
+Un sixième workflow, le **Classeur**, comble ce manque sans toucher au bot. Chaque nuit, il reprend les nouveaux papiers, retélécharge l'original et le verse dans Paperless-ngx, une archive installée sur le même serveur. La reconnaissance de texte s'y fait **en local** : rien ne part ailleurs. Chaque document devient un PDF où l'on peut chercher dans tout le texte.
+
+Un échec au milieu d'un lot arrête la mémoire juste avant lui : la nuit suivante, il reprend exactement là. Et un document versé deux fois est écarté par l'archive elle-même.
+
 ## Construction
 
-Cinq workflows : un bot qui aiguille vers douze branches, et quatre envois programmés. Six tables de données, une ligne par propriétaire, pour que des proches puissent l'utiliser sans voir les papiers des autres.
+Six workflows : un bot qui aiguille vers douze branches, quatre envois programmés, et le Classeur. Six tables de données, une ligne par propriétaire, pour que des proches puissent l'utiliser sans voir les papiers des autres.
 
 Avant la mise en service : 76 tests sur le code des nœuds, 56 scénarios joués de bout en bout sur les fichiers eux-mêmes, et 23 contrôles sur la seule lecture des prix.

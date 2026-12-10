@@ -12,7 +12,8 @@ export type SigilName =
   | 'lueur' | 'refuge' | 'aube'
   | 'boucle' | 'faisceau'
   | 'balance' | 'boules' | 'interrupteur' | 'pouls' | 'carte'
-  | 'epi' | 'saisons' | 'passerelle' | 'sonde';
+  | 'epi' | 'saisons' | 'passerelle' | 'sonde'
+  | 'filet' | 'banc' | 'masque';
 
 interface Props { name: SigilName; class?: string }
 const { name, class: cls = '' } = Astro.props;
@@ -54,6 +55,12 @@ const paths: Record<SigilName, string> = {
   passerelle: '<path pathLength="1" d="M4 34h8M36 34h8"/><path pathLength="1" d="M12 34c4-12 20-12 24 0"/><path pathLength="1" d="M18 28v6M24 26v8M30 28v6" opacity=".5"/><circle class="plein" cx="8" cy="34" r="3" fill="currentColor" stroke="none"/>',
   // Une sonde : l'antenne et ses ondes qui guettent
   sonde: '<path pathLength="1" d="M24 22v20M16 42h16"/><path pathLength="1" d="M17 15a10 10 0 0 1 14 0"/><path pathLength="1" d="M12 10a17 17 0 0 1 24 0" opacity=".5"/><circle class="plein" cx="24" cy="21" r="3.4" fill="currentColor" stroke="none"/>',
+  // Un filet : les mailles tendues, et ce qu'elles retiennent
+  filet: '<path pathLength="1" d="M4 12c10 10 30 10 40 0"/><path pathLength="1" d="M10 17 18 38M24 19v21M38 17l-8 21M7 26c11 6 23 6 34 0" opacity=".55"/><circle class="plein" cx="24" cy="31" r="3.4" fill="currentColor" stroke="none"/>',
+  // Un banc d'essai : deux colonnes côte à côte, A et B, sur la même ligne
+  banc: '<path pathLength="1" d="M4 40h40"/><path pathLength="1" d="M10 40V18h10v22"/><path pathLength="1" d="M28 40V12h10v28" opacity=".55"/><circle class="plein" cx="24" cy="8" r="3.2" fill="currentColor" stroke="none"/>',
+  // Un masque : le loup, deux yeux, le trait qui efface
+  masque: '<path pathLength="1" d="M5 18c6-4 13-4 19 1 6-5 13-5 19-1-1 9-6 14-12 14-3 0-5-2-7-5-2 3-4 5-7 5-6 0-11-5-12-14z"/><path pathLength="1" d="M12 22h6M30 22h6"/><path pathLength="1" d="M8 41h32" opacity=".45"/>',
 };
 ---
 <svg
