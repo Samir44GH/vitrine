@@ -10,7 +10,9 @@ export type SigilName =
   | 'barres' | 'cercles' | 'rayons' | 'vague'
   | 'trame' | 'chevrons' | 'losange' | 'grille'
   | 'lueur' | 'refuge' | 'aube'
-  | 'boucle' | 'faisceau';
+  | 'boucle' | 'faisceau'
+  | 'balance' | 'boules' | 'interrupteur' | 'pouls' | 'carte'
+  | 'epi' | 'saisons' | 'passerelle' | 'sonde';
 
 interface Props { name: SigilName; class?: string }
 const { name, class: cls = '' } = Astro.props;
@@ -34,6 +36,24 @@ const paths: Record<SigilName, string> = {
   refuge: '<path pathLength="1" d="M7 23 24 8l17 15"/><path pathLength="1" d="M12 23v17h24V23" opacity=".55"/><circle class="plein" cx="24" cy="32" r="4.5" fill="currentColor" stroke="none"/>',
   // L'aube : l'horizon, le disque qui monte, les premiers rayons
   aube: '<path pathLength="1" d="M4 38h40"/><path pathLength="1" d="M34 38a10 10 0 0 0-20 0"/><path pathLength="1" d="M24 10v6M10.5 16.5l4 4M37.5 16.5l-4 4" opacity=".6"/>',
+  // Une balance : le fléau, les deux plateaux, le pivot
+  balance: '<path pathLength="1" d="M24 8v32M15 40h18"/><path pathLength="1" d="M8 14h32"/><path pathLength="1" d="M8 14 3 26h10zM40 14l-5 12h10z" opacity=".6"/><circle class="plein" cx="24" cy="10" r="3" fill="currentColor" stroke="none"/>',
+  // Des boules : cinq tirées, une à part, le témoin
+  boules: '<circle pathLength="1" cx="12" cy="16" r="6"/><circle pathLength="1" cx="27" cy="13" r="6"/><circle pathLength="1" cx="19" cy="29" r="6"/><circle pathLength="1" cx="34" cy="27" r="6" opacity=".55"/><circle class="plein" cx="37" cy="40" r="3.4" fill="currentColor" stroke="none"/>',
+  // Un interrupteur : le circuit ouvert, le levier levé
+  interrupteur: '<path pathLength="1" d="M4 30h10M34 30h10"/><path pathLength="1" d="M14 30 31 18"/><circle class="plein" cx="14" cy="30" r="3.2" fill="currentColor" stroke="none"/><circle pathLength="1" cx="34" cy="30" r="3.2"/>',
+  // Un pouls : la ligne qui bat, et le point qui la surveille
+  pouls: '<path pathLength="1" d="M4 26h10l4-10 6 20 5-14 3 4h12"/><circle class="plein" cx="40" cy="12" r="3.4" fill="currentColor" stroke="none"/><path pathLength="1" d="M4 40h40" opacity=".35"/>',
+  // Une carte : trois panneaux pliés et un repère
+  carte: '<path pathLength="1" d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z"/><path pathLength="1" d="M18 7v29M30 12v29" opacity=".5"/><circle class="plein" cx="24" cy="22" r="3.2" fill="currentColor" stroke="none"/>',
+  // Un épi : la tige et ses grains, l'almanach des champs
+  epi: '<path pathLength="1" d="M24 44V10"/><path pathLength="1" d="M24 16c-5-1-8-5-8-9 5 1 8 5 8 9zM24 16c5-1 8-5 8-9-5 1-8 5-8 9zM24 27c-5-1-8-5-8-9 5 1 8 5 8 9zM24 27c5-1 8-5 8-9-5 1-8 5-8 9z" opacity=".7"/><circle class="plein" cx="24" cy="6" r="2.8" fill="currentColor" stroke="none"/>',
+  // Les saisons : quatre quarts d'un cercle, et l'un d'eux qui glisse
+  saisons: '<path pathLength="1" d="M24 8A16 16 0 0 1 40 24"/><path pathLength="1" d="M40 24A16 16 0 0 1 24 40" opacity=".7"/><path pathLength="1" d="M24 40A16 16 0 0 1 8 24" opacity=".45"/><path pathLength="1" d="M10.5 15A16 16 0 0 1 21 8.3" opacity=".3"/><circle class="plein" cx="24" cy="24" r="3.6" fill="currentColor" stroke="none"/>',
+  // Une passerelle : deux rives et le pont qui les relie
+  passerelle: '<path pathLength="1" d="M4 34h8M36 34h8"/><path pathLength="1" d="M12 34c4-12 20-12 24 0"/><path pathLength="1" d="M18 28v6M24 26v8M30 28v6" opacity=".5"/><circle class="plein" cx="8" cy="34" r="3" fill="currentColor" stroke="none"/>',
+  // Une sonde : l'antenne et ses ondes qui guettent
+  sonde: '<path pathLength="1" d="M24 22v20M16 42h16"/><path pathLength="1" d="M17 15a10 10 0 0 1 14 0"/><path pathLength="1" d="M12 10a17 17 0 0 1 24 0" opacity=".5"/><circle class="plein" cx="24" cy="21" r="3.4" fill="currentColor" stroke="none"/>',
 };
 ---
 <svg
