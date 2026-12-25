@@ -21,7 +21,7 @@ flux:
   - { etape: "Faits, puis analyse", qui: sortie }
 voirAussi: [controleur-et-medecin, coupe-circuit, masquer]
 ---
-Quand on fait tourner une vingtaine de workflows, on ne sait plus lequel a planté, ni ce qu'on avait prévu de corriger. Cet assistant répond à ces questions sur Telegram.
+Quand on fait tourner environ soixante-dix workflows, on ne sait plus lequel a planté, ni ce qu'on avait prévu de corriger. Cet assistant répond à ces questions sur Telegram.
 
 ## Ce qu'il sait faire
 
