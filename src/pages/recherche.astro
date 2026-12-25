@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url } from '../lib';
-// L'index est construit après le site par Pagefind (voir le script build).
-// Il ne couvre que le corps des fiches (attribut data-pagefind-body).
+// L'index est construit après le site par scripts/recherche.mjs. Il couvre le
+// corps des fiches et leurs technologies (attribut data-pagefind-body).
 const bundle = url('pagefind/');
 ---
-<Base title="Recherche" description="Rechercher dans les fiches des projets.">
+<Base title="Recherche" description="Rechercher dans les fiches des projets." indexer={false}>
   <div class="wrap recherche">
     <a class="back" href={url('#projets')}>← Tous les projets</a>
     <h1>Recherche</h1>
@@ -15,17 +15,40 @@ const bundle = url('pagefind/');
   </div>
   <link rel="stylesheet" href={`${bundle}pagefind-ui.css`} />
   <script is:inline define:vars={{ bundle }}>
+    const zone = document.getElementById('recherche');
     const s = document.createElement('script');
     s.src = bundle + 'pagefind-ui.js';
     s.onload = () => {
       // eslint-disable-next-line no-undef
-      new PagefindUI({
+      const ui = new PagefindUI({
         element: '#recherche', bundlePath: bundle, showImages: false, showSubResults: true,
         resetStyles: false, autofocus: true,
+        // L'index est écrit avec des apostrophes droites : on remet les courbes.
+        processResult: (r) => {
+          const courbe = (t) => t?.replace(/([\p{L}\d])'/gu, '$1’');
+          r.meta.title = courbe(r.meta.title);
+          for (const x of [r, ...(r.sub_results ?? [])]) {
+            x.excerpt = courbe(x.excerpt);
+            if (x.title) x.title = courbe(x.title);
+          }
+          return r;
+        },
+      });
+      zone.querySelector('input')?.setAttribute('aria-label', 'Rechercher dans les fiches');
+      // Les mots cherchés s'inscrivent dans l'adresse (…/recherche/?q=hasard) :
+      // le lien se partage, et le bouton « retour » retrouve les résultats.
+      const demande = new URLSearchParams(location.search).get('q');
+      if (demande) ui.triggerSearch(demande);
+      let attente;
+      zone.addEventListener('input', (e) => {
+        if (!e.target.matches('.pagefind-ui__search-input')) return;
+        clearTimeout(attente);
+        const q = e.target.value.trim();
+        attente = setTimeout(() => history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname), 300);
       });
     };
     s.onerror = () => {
-      document.getElementById('recherche').textContent = "L'index de recherche n'est pas disponible sur cette version du site.";
+      zone.textContent = "L'index de recherche n'est pas disponible sur cette version du site.";
     };
     document.head.appendChild(s);
   </script>

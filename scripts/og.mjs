@@ -1,5 +1,6 @@
-// Fabrique l'image de partage (public/og.png), celle qui s'affiche quand on
-// envoie le lien du site sur une messagerie ou un réseau social.
+// Fabrique l'image de partage de l'accueil (public/og.png), celle qui s'affiche
+// quand on envoie le lien du site sur une messagerie ou un réseau social. Les
+// fiches ont chacune la leur : voir src/pages/og/[id].png.ts.
 //
 // Elle est refaite à chaque construction du site, pour une seule raison : le
 // nombre de projets y figure, et il doit suivre le contenu sans que personne
@@ -39,12 +40,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <rect width="1200" height="630" fill="${PAPIER}"/>
   ${marque}
   <text x="72" y="128" font-family="Great Vibes" font-size="62" fill="${ENCRE}">Samir</text>
-  <text font-family="Source Serif 4" font-size="60" fill="${ENCRE}">
+  <text font-family="Titres" font-size="60" fill="${ENCRE}">
     <tspan x="72" y="300">Mes machines ont le</tspan>
     <tspan x="72" y="374">droit de se tromper.</tspan>
-    <tspan x="72" y="448">Pas de <tspan font-style="italic">me le cacher</tspan>.</tspan>
+    <tspan x="72" y="448">Pas de <tspan font-family="Source Serif 4" font-style="italic">me le cacher</tspan>.</tspan>
   </text>
-  <text x="72" y="560" font-family="Source Serif 4" font-size="23" fill="${ENCRE}">Workflows n8n reliés à des modèles d'IA<tspan fill="${DOUX}">&#160;&#160;·&#160;&#160;${compte}</tspan></text>
+  <text x="72" y="560" font-family="Titres" font-size="23" fill="${ENCRE}">Workflows n8n reliés à des modèles d’IA<tspan fill="${DOUX}">&#160;&#160;·&#160;&#160;${compte}</tspan></text>
 </svg>`;
 
 const rendu = new Resvg(svg, {
@@ -52,7 +53,7 @@ const rendu = new Resvg(svg, {
   font: {
     fontFiles: [police('titre.ttf'), police('titre-italique.ttf'), police('signature.ttf')],
     loadSystemFonts: false,
-    defaultFontFamily: 'Source Serif 4',
+    defaultFontFamily: 'Titres',
   },
 });
 

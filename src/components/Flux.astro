@@ -1,7 +1,7 @@
 ---
 // Le parcours d'un workflow, étape par étape. Chaque étape dit qui agit :
 // le code (trait plein), l'IA (trait pointillé), un humain (aplat),
-// une source ou un résultat (sans cadre).
+// une source ou un résultat (sans cadre). La recherche ignore ces mentions.
 import { qui as libelles } from '../site';
 interface Props { flux: { etape: string; qui: keyof typeof libelles }[] }
 const { flux } = Astro.props;
@@ -13,12 +13,12 @@ const presents = Object.keys(libelles).filter((k) => flux.some((f) => f.qui === 
     <ol role="list">
       {flux.map((f) => (
         <li class={`etape q-${f.qui}`}>
-          <span class="etape-qui">{libelles[f.qui]}</span>
+          <span class="etape-qui" data-pagefind-ignore>{libelles[f.qui]}</span>
           <span class="etape-nom">{f.etape}</span>
         </li>
       ))}
     </ol>
-    <ul class="legende" role="list" aria-label="Légende">
+    <ul class="legende" role="list" aria-label="Légende" data-pagefind-ignore>
       {presents.map((k) => <li class={`q-${k}`}><span class="pastille" aria-hidden="true"></span>{libelles[k]}</li>)}
     </ul>
   </figure>

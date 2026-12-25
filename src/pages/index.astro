@@ -1,22 +1,44 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site, themes } from '../site';
-import { url } from '../lib';
+import Sigil from '../components/Sigil.astro';
+import { projetsRanges } from '../projets';
+import { site, statuses } from '../site';
+import { adresse, url } from '../lib';
 
-const projets = (await getCollection('projets')).sort(
-  (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
-);
-// Les familles, dans l'ordre de site.ts ; seules celles qui ont des projets s'affichent.
-const groupes = (Object.keys(themes) as (keyof typeof themes)[])
-  .map((k) => ({ k, ...themes[k], projets: projets.filter((p) => p.data.theme === k) }))
-  .filter((g) => g.projets.length > 0);
-// La numérotation suit l'ordre d'affichage, famille après famille.
-const rang = new Map(groupes.flatMap((g) => g.projets).map((p, i) => [p.id, i + 1]));
-const facts = site.about.facts.map((f) => ({ ...f, value: f.value.replace('{projets}', String(projets.length)) }));
+const { groupes, liste, parId } = await projetsRanges();
+const total = liste.length;
+const rang = new Map(liste.map((p, i) => [p.id, i + 1]));
+const facts = site.about.facts.map((f) => ({ ...f, value: f.value.replace('{projets}', String(total)) }));
+
+// « 22 en ligne, 2 en cours » : le détail est dit une fois, en tête de section.
+const compte = (Object.keys(statuses) as (keyof typeof statuses)[])
+  .map((s) => ({ s, n: liste.filter((p) => p.data.status === s).length }))
+  .filter(({ n }) => n > 0)
+  .map(({ s, n }) => `${n} ${statuses[s].toLowerCase()}`)
+  .join(', ');
+
+// Une technologie présente presque partout (n8n) n'apprend rien sur une carte :
+// on laisse la place à celles qui distinguent le projet.
+const usages = new Map<string, number>();
+for (const p of liste) for (const t of p.data.stack) usages.set(t, (usages.get(t) ?? 0) + 1);
+const technos = (stack: string[]) => stack.filter((t) => usages.get(t)! < total * 0.8).slice(0, 3);
+const avecAnnee = new Set(liste.map((p) => p.data.year)).size > 1;
+
+const accueil = adresse();
+const donnees = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${accueil}#site`, url: accueil, name: site.titre, inLanguage: site.lang, author: { '@id': `${accueil}#auteur` } },
+    { '@type': 'Person', '@id': `${accueil}#auteur`, name: site.name, url: accueil, sameAs: [site.github] },
+    {
+      '@type': 'ItemList', name: 'Projets', numberOfItems: total,
+      itemListElement: liste.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.data.title, url: adresse(`projets/${p.id}/`) })),
+    },
+  ],
+};
 ---
-<Base>
+<Base donnees={donnees} polices={['titre-italic-mot']}>
   <section class="hero">
     <!-- La marque du site, en filigrane derrière l'ouverture. Purement
          décorative : masquée aux lecteurs d'écran. Trois calques séparés,
@@ -31,9 +53,26 @@ const facts = site.about.facts.map((f) => ({ ...f, value: f.value.replace('{proj
     <div class="wrap">
       <span class="kicker">{site.hero.kicker}</span>
       <h1 set:html={site.hero.title} />
-      <p class="lead">{site.hero.lead}</p>
+      <p class="lead" set:html={site.hero.lead} />
       <div class="hero-actions">
         <a class="pill solid" href="#projets">Voir les projets</a>
+      </div>
+
+      <!-- La frise : tous les signes gravés, famille après famille. C'est un
+           raccourci visuel ; au clavier et au lecteur d'écran, les mêmes liens
+           sont plus bas, sur les cartes, avec leur titre. -->
+      <div class="frise" aria-hidden="true">
+        {groupes.map((g) => (
+          <div class="frise-famille">
+            {g.projets.map((p) => (
+              <a href={url(`projets/${p.id}/`)} tabindex="-1">
+                <span class="sigil"><Sigil name={p.data.sigil} /></span>
+                <span class="frise-nom">{p.data.title}</span>
+              </a>
+            ))}
+          </div>
+        ))}
+        <p class="frise-legende">{site.hero.frise}</p>
       </div>
     </div>
   </section>
@@ -43,34 +82,41 @@ const facts = site.about.facts.map((f) => ({ ...f, value: f.value.replace('{proj
       <h2 id="t-these">{site.these.title}</h2>
       <p class="these-lead">{site.these.lead}</p>
       <ol class="preuves" role="list">
-        {site.these.preuves.map((pr) => (
-          <li>
-            <p>{pr.texte}</p>
-            <a href={url(`projets/${pr.projet}/`)}>{pr.nom} →</a>
-          </li>
-        ))}
+        {site.these.preuves.map((pr) => {
+          const p = parId.get(pr.projet)!;
+          return (
+            <li class="preuve">
+              <p>{pr.texte}</p>
+              <a href={url(`projets/${p.id}/`)}>
+                <span class="sigil"><Sigil name={p.data.sigil} /></span>
+                <span class="preuve-nom">{p.data.title}</span>
+              </a>
+            </li>
+          );
+        })}
       </ol>
     </div>
   </section>
 
-  <section id="projets" aria-labelledby="t-projets">
+  <section class="projets" id="projets" aria-labelledby="t-projets">
     <div class="wrap">
       <div class="section-head">
         <h2 id="t-projets">Projets</h2>
-        <div class="filters" role="group" aria-label="Afficher une famille" id="filters" hidden>
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous</button>
-          {groupes.map((g) => <button class="chip" type="button" data-filter={g.k} aria-pressed="false">{g.nom}</button>)}
-        </div>
+        <p class="compte">{compte}</p>
+      </div>
+      <div class="filters" role="group" aria-label="Afficher une famille" id="filters" hidden>
+        <button class="chip" type="button" data-filter="" aria-pressed="true">Tous</button>
+        {groupes.map((g) => <button class="chip" type="button" data-filter={g.k} aria-pressed="false">{g.nom}</button>)}
       </div>
       {groupes.map((g) => (
-        <section class="groupe" data-theme={g.k} aria-labelledby={`g-${g.k}`}>
+        <section class="groupe" id={g.k} aria-labelledby={`g-${g.k}`}>
           <header class="groupe-tete">
             <h3 id={`g-${g.k}`}>{g.nom} <span class="groupe-nb">{g.projets.length}</span></h3>
             <p>{g.intro}</p>
           </header>
           <ul class="grid" role="list">
             {g.projets.map((p) => (
-              <li><ProjectCard id={p.id} {...p.data} idx={rang.get(p.id)!} total={projets.length} /></li>
+              <li><ProjectCard projet={p} rang={rang.get(p.id)!} total={total} technos={technos(p.data.stack)} avecAnnee={avecAnnee} /></li>
             ))}
           </ul>
         </section>
@@ -93,17 +139,63 @@ const facts = site.about.facts.map((f) => ({ ...f, value: f.value.replace('{proj
 </Base>
 
 <script>
-  // Amélioration progressive : sans JavaScript, toutes les familles restent visibles.
-  const bar = document.getElementById('filters');
-  const groupes = document.querySelectorAll<HTMLElement>('.groupe');
-  if (bar) {
-    bar.hidden = false;
-    bar.addEventListener('click', (e) => {
-      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
-      if (!btn) return;
-      const f = btn.dataset.filter;
-      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      groupes.forEach((g) => (g.hidden = f !== 'all' && g.dataset.theme !== f));
+  // Le filtre par famille. Sans JavaScript, toutes les familles restent
+  // visibles. La famille choisie s'inscrit dans l'adresse (…/#marches) : le
+  // lien se partage, et une fiche peut renvoyer à sa famille.
+  const barre = document.getElementById('filters');
+  const section = document.getElementById('projets');
+  const groupes = [...document.querySelectorAll<HTMLElement>('.groupe')];
+  if (barre && section) {
+    const familles = new Set(groupes.map((g) => g.id));
+    const demandee = () => {
+      const h = location.hash.slice(1);
+      return familles.has(h) ? h : '';
+    };
+    const afficher = (f: string) => {
+      groupes.forEach((g) => (g.hidden = f !== '' && g.id !== f));
+      barre.querySelectorAll<HTMLButtonElement>('button').forEach((b) => {
+        const actif = b.dataset.filter === f;
+        b.setAttribute('aria-pressed', String(actif));
+        // Sur téléphone, la barre défile : le bouton actif reste en vue.
+        if (actif) barre.scrollTo({ left: b.offsetLeft - barre.offsetLeft - 24 });
+      });
+    };
+    const remonter = () => section.scrollIntoView({ block: 'start' });
+
+    barre.hidden = false;
+    barre.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+      if (!b) return;
+      const f = b.dataset.filter ?? '';
+      history.replaceState(history.state, '', f ? `#${f}` : '#projets');
+      afficher(f);
+      // La barre reste collée en haut : si on a déjà défilé, on repart du
+      // début de la liste au lieu d'atterrir au milieu d'une autre section.
+      if (section.getBoundingClientRect().top < 0) remonter();
     });
+    addEventListener('hashchange', () => {
+      afficher(demandee());
+      if (demandee()) remonter();
+    });
+    if (demandee()) {
+      afficher(demandee());
+      // Au bouton « retour », le navigateur a déjà remis la page à sa place.
+      const [arrivee] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+      if (arrivee?.type === 'navigate') remonter();
+    }
+
+    // La barre prend un fond quand elle est collée sous l'en-tête du site.
+    const enTete = document.querySelector('.site-header');
+    let prevu = false;
+    const coller = () => {
+      prevu = false;
+      const bas = enTete?.getBoundingClientRect().bottom ?? 0;
+      barre.classList.toggle('collee', barre.getBoundingClientRect().top <= bas + 1);
+    };
+    addEventListener('scroll', () => {
+      if (!prevu) requestAnimationFrame(coller);
+      prevu = true;
+    }, { passive: true });
+    coller();
   }
 </script>

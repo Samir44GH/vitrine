@@ -3,19 +3,27 @@ export const site = {
   name: 'Samir',
   short: 'Samir',
   lang: 'fr',
-  description: "Automatisations n8n assistées par IA, bots et sites web : les projets de Samir.",
+  // Le titre de l'accueil, tel qu'il s'affiche dans l'onglet et dans un moteur de recherche.
+  titre: 'Samir · Automatisations n8n et IA, garde-fous compris',
+  // « {projets} » est remplacé par le nombre de fiches, compté à la construction.
+  description:
+    "{projets} projets personnels d'automatisation avec n8n et l'IA, et les garde-fous qui rendent leurs résultats vérifiables. Montrés tels quels, aucun service.",
   github: 'https://github.com/Samir44GH',
 
   hero: {
     kicker: 'Automatisation & IA',
     title: 'Des machines qui <em>travaillent</em> à ma place.',
-    lead: "Workflows n8n reliés à des modèles d'IA, avec les garde-fous qui rendent leurs résultats vérifiables.",
+    lead: "Workflows n8n reliés à des modèles d'IA, avec les <span class='insecable'>garde-fous</span> qui rendent leurs résultats vérifiables.",
+    // Sous la frise des signes gravés, tant que la souris n'en survole aucun.
+    frise: 'Un signe par projet : chacun ouvre sa fiche.',
   },
 
   // Nom tracé à la main au bas du « À propos ».
   signature: 'Samir',
 
   // La section qui énonce le fil commun, entre l'accroche et les projets.
+  // Chaque preuve renvoie à une fiche (nom du fichier) ; son titre et son signe
+  // sont repris de la fiche elle-même.
   these: {
     title: 'Mes machines ont le droit de se tromper. Pas de me le cacher.',
     lead: "Un modèle de langage produit des phrases plausibles : c'est son métier, et c'est aussi son danger. Il énonce un chiffre faux avec le même aplomb qu'un chiffre juste. La plupart du travail ci-dessous ne sert pas à rendre ces machines plus intelligentes, mais à les rendre réfutables.",
@@ -23,32 +31,26 @@ export const site = {
       {
         texte: "Chaque soir, une prédiction datée — accompagnée du critère exact que le code viendra compter quelques jours plus tard.",
         projet: 'souffle-du-jour',
-        nom: 'Le Souffle du jour',
       },
       {
         texte: "Chaque nuit, le bot ressort ses annonces passées et se note. Ses trois règles de comptage font toutes baisser son propre score.",
         projet: 'crypto-agents',
-        nom: 'Analyse crypto à agents IA',
       },
       {
         texte: "Le verdict est donné avec la force de la preuve qui le soutient, et une rubrique désigne ce qui reste à vérifier à la main.",
         projet: 'actions-workflow',
-        nom: 'Actions Workflow',
       },
       {
         texte: "L'IA lit les documents et compose les menus ; tout ce qui se mesure est calculé par le code. Un prix est lu sur la page, jamais deviné.",
         projet: 'paperasse',
-        nom: 'Paperasse',
       },
       {
         texte: "Six méthodes jouent au Loto avant chaque tirage, et le hasard sert de témoin. Sur plus de 2 800 tirages rejoués, aucune ne le bat.",
         projet: 'juge-du-loto',
-        nom: 'Le Juge du Loto',
       },
       {
         texte: "Un agent qui veut agir doit d'abord demander. Il ne peut jamais se remettre en marche lui-même, et un mot suffit à tout couper.",
         projet: 'coupe-circuit',
-        nom: 'Le Coupe-circuit',
       },
     ],
   },

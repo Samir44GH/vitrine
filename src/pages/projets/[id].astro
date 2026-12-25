@@ -1,66 +1,94 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Sigil from '../../components/Sigil.astro';
 import Bref from '../../components/Bref.astro';
 import Flux from '../../components/Flux.astro';
-import { statuses, themes } from '../../site';
-import { url } from '../../lib';
+import { projetsRanges } from '../../projets';
+import { site, statuses, themes } from '../../site';
+import { adresse, url } from '../../lib';
 
 export async function getStaticPaths() {
-  // Même tri que la page d'accueil, pour que « suivant » suive vraiment.
-  const projets = (await getCollection('projets')).sort(
-    (a, b) => a.data.order - b.data.order || b.data.year - a.data.year,
-  );
-  const parId = new Map(projets.map((p) => [p.id, p]));
-  return projets.map((p, i) => ({
+  const { liste, parId } = await projetsRanges();
+  return liste.map((p, i) => ({
     params: { id: p.id },
     props: {
-      p, prev: projets[i - 1] ?? null, next: projets[i + 1] ?? null,
-      voisins: p.data.voirAussi.map((v) => parId.get(v)).filter((v) => v !== undefined),
+      p, prev: liste[i - 1] ?? null, next: liste[i + 1] ?? null,
+      voisins: p.data.voirAussi.map((v) => parId.get(v)!),
     },
   }));
 }
 const { p, prev, next, voisins } = Astro.props;
-const { Content } = await render(p);
+const { Content, headings } = await render(p);
+const parties = headings.filter((h) => h.depth === 2);
 const d = p.data;
+
+const accueil = adresse();
+const ici = adresse(`projets/${p.id}/`);
+const apercu = { src: `og/${p.id}.png`, alt: `${d.title}. ${d.bref?.resultat ?? d.summary}` };
+const donnees = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CreativeWork', '@id': `${ici}#projet`, url: ici, name: d.title, description: d.summary,
+      image: adresse(apercu.src), inLanguage: site.lang, dateCreated: String(d.year), keywords: d.stack.join(', '),
+      author: { '@type': 'Person', name: site.name, url: accueil }, isPartOf: { '@id': `${accueil}#site` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Projets', item: accueil },
+        { '@type': 'ListItem', position: 2, name: d.title, item: ici },
+      ],
+    },
+  ],
+};
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} apercu={apercu} donnees={donnees}>
   <div class="wrap">
     <div class="project-hero">
       <a class="back" href={url('#projets')}>← Tous les projets</a>
       <div class="project-head">
         <span class="sigil"><Sigil name={d.sigil} /></span>
         <div>
-          <span class="kicker">{themes[d.theme].nom} — {statuses[d.status]} · {d.year}</span>
+          <span class="kicker"><a href={url(`#${d.theme}`)}>{themes[d.theme].nom}</a> — {statuses[d.status]} · {d.year}</span>
           <h1>{d.title}</h1>
         </div>
       </div>
       <p class="lead">{d.summary}</p>
+      {d.links.length > 0 && (
+        <div class="project-liens">
+          {d.links.map((l, i) => <a class={`pill ${i === 0 ? 'solid' : 'ghost'}`} href={l.url} rel="noopener">{l.label} ↗</a>)}
+        </div>
+      )}
     </div>
 
     <div class="project-layout">
+      <aside class="aside" aria-label="Autour de la fiche">
+        {parties.length > 2 && (
+          <nav class="sommaire" aria-label="Sommaire">
+            <details open id="sommaire">
+              <summary>Sur cette page</summary>
+              <ol role="list">{parties.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+            </details>
+            <script is:inline>
+              // Ouvert à côté du texte sur grand écran ; replié au-dessus, sur téléphone.
+              if (matchMedia('(max-width: 57.99rem)').matches) document.getElementById('sommaire').open = false;
+            </script>
+          </nav>
+        )}
+        {d.stack.length > 0 && (
+          <div class="technos" data-pagefind-body>
+            <h2>Technologies</h2>
+            <ul class="tags" role="list">{d.stack.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        )}
+      </aside>
       <article class="prose" data-pagefind-body>
         {d.bref && <Bref {...d.bref} />}
         <Flux flux={d.flux} />
         <Content />
       </article>
-      <aside class="aside" aria-label="Informations sur le projet">
-        {d.stack.length > 0 && (
-          <div>
-            <h2>Technologies</h2>
-            <ul class="tags" role="list">{d.stack.map((s) => <li>{s}</li>)}</ul>
-          </div>
-        )}
-        {d.links.length > 0 && (
-          <div>
-            <h2>Liens</h2>
-            <div class="links">
-              {d.links.map((l, i) => <a class={`pill ${i === 0 ? 'solid' : 'ghost'}`} href={l.url} rel="noopener">{l.label} ↗</a>)}
-            </div>
-          </div>
-        )}
-      </aside>
     </div>
 
     {voisins.length > 0 && (
@@ -105,3 +133,37 @@ const d = p.data;
     </nav>
   </div>
 </Base>
+
+<script>
+  // Le sommaire suit la lecture : la partie en cours est la dernière dont le
+  // titre est passé sous l'en-tête du site.
+  const liens = [...document.querySelectorAll<HTMLAnchorElement>('.sommaire a')];
+  const titres = liens
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((h): h is HTMLElement => h !== null);
+  if (titres.length > 0) {
+    let courant = -1;
+    const suivre = () => {
+      let i = titres.findLastIndex((h) => h.getBoundingClientRect().top < innerHeight * 0.3);
+      // Tout en bas, la dernière partie, même si son titre n'est pas monté si haut.
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = titres.length - 1;
+      if (i === courant) return;
+      liens[courant]?.removeAttribute('aria-current');
+      liens[i]?.setAttribute('aria-current', 'true');
+      courant = i;
+    };
+    let prevu = false;
+    addEventListener('scroll', () => {
+      if (prevu) return;
+      prevu = true;
+      requestAnimationFrame(() => { prevu = false; suivre(); });
+    }, { passive: true });
+    suivre();
+
+    // Sur téléphone, choisir une partie replie le sommaire.
+    const details = document.getElementById('sommaire') as HTMLDetailsElement | null;
+    details?.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a') && matchMedia('(max-width: 57.99rem)').matches) details.open = false;
+    });
+  }
+</script>

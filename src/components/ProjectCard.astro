@@ -1,23 +1,32 @@
 ---
-import { categories, statuses } from '../site';
+import { statuses } from '../site';
 import { url } from '../lib';
+import type { Projet } from '../projets';
 import Sigil from './Sigil.astro';
-import type { SigilName } from './Sigil.astro';
 
 interface Props {
-  id: string; title: string; summary: string; year: number;
-  category: keyof typeof categories; status: keyof typeof statuses;
-  stack: string[]; sigil: SigilName; idx: number; total: number;
+  projet: Projet;
+  rang: number;
+  total: number;
+  /** Les technologies à montrer sur la carte (la fiche, elle, les donne toutes). */
+  technos: string[];
+  /** L'année ne s'affiche que si le site couvre plusieurs années. */
+  avecAnnee: boolean;
 }
-const p = Astro.props;
-const pad = (n: number) => String(n).padStart(2, '0');
+const { projet, rang, total, technos, avecAnnee } = Astro.props;
+const d = projet.data;
+const deuxChiffres = (n: number) => String(n).padStart(2, '0');
 ---
 <article class="card">
-  <span class="sigil"><Sigil name={p.sigil} /></span>
+  <span class="sigil"><Sigil name={d.sigil} /></span>
   <div class="card-body">
-    <span class="idx">{pad(p.idx)} / {pad(p.total)} — {statuses[p.status]} · {p.year}</span>
-    <h3><a href={url(`projets/${p.id}/`)}>{p.title}</a></h3>
-    <p>{p.summary}</p>
-    {p.stack.length > 0 && <ul class="tags" role="list">{p.stack.slice(0, 3).map((s) => <li>{s}</li>)}</ul>}
+    <p class="idx">
+      <span>{deuxChiffres(rang)} / {total}{avecAnnee && ` · ${d.year}`}</span>
+      {/* « En ligne » est le cas normal : seule l'exception se signale. */}
+      {d.status !== 'en-ligne' && <span class="etat">{statuses[d.status]}</span>}
+    </p>
+    <h4><a href={url(`projets/${projet.id}/`)}>{d.title}</a></h4>
+    <p class="resume">{d.summary}</p>
+    {technos.length > 0 && <ul class="tags" role="list">{technos.map((t) => <li>{t}</li>)}</ul>}
   </div>
 </article>
